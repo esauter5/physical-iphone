@@ -1,0 +1,274 @@
+.ios-keyboard-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  animation: keyboard-slide-up 0.3s ease-out;
+}
+
+@keyframes keyboard-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ios-keyboard {
+  background: #d1d5db;
+  border-top: 1px solid #a8adb5;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar */
+.ios-keyboard-top-bar {
+  background: linear-gradient(to bottom, #f7f8fa 0%, #e8eaed 100%);
+  border-bottom: 1px solid #bfc4cb;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.ios-keyboard-cancel,
+.ios-keyboard-go {
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.6) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #007AFF;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.1s;
+  white-space: nowrap;
+}
+
+.ios-keyboard-cancel:hover,
+.ios-keyboard-go:hover {
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.7) 100%);
+}
+
+.ios-keyboard-cancel:active,
+.ios-keyboard-go:active {
+  background: linear-gradient(to bottom,
+    rgba(200, 200, 200, 0.8) 0%,
+    rgba(220, 220, 220, 0.5) 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.ios-keyboard-url-display {
+  flex: 1;
+  background: white;
+  border: 1px solid #b4bcc6;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+/* Keyboard keys area */
+.ios-keyboard-keys {
+  padding: 6px 3px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ios-keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.ios-keyboard-bottom-row {
+  gap: 4px;
+}
+
+/* Individual keys */
+.ios-key {
+  background: linear-gradient(to bottom,
+    #ffffff 0%,
+    #fafafa 50%,
+    #f2f2f2 100%);
+  border: 1px solid #a8adb5;
+  border-radius: 5px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 3px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #000;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.05s;
+  user-select: none;
+  min-width: 26px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0 4px;
+}
+
+/* Letter keys in rows */
+.ios-keyboard-row:nth-child(1) .ios-key {
+  flex: 1;
+  max-width: 28px;
+}
+
+.ios-keyboard-row:nth-child(2) .ios-key {
+  flex: 1;
+  max-width: 30px;
+}
+
+.ios-keyboard-row:nth-child(3) .ios-key:not(.ios-key-shift):not(.ios-key-delete) {
+  flex: 1;
+  max-width: 30px;
+}
+
+.ios-key:hover {
+  background: linear-gradient(to bottom,
+    #fafafa 0%,
+    #f5f5f5 50%,
+    #ebebeb 100%);
+}
+
+.ios-key:active {
+  background: linear-gradient(to bottom,
+    #d8d8d8 0%,
+    #e0e0e0 50%,
+    #e8e8e8 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(1px);
+}
+
+/* Special keys */
+.ios-key-shift,
+.ios-key-delete {
+  min-width: 40px;
+  font-size: 18px;
+  background: linear-gradient(to bottom,
+    #b0b5bc 0%,
+    #a0a5ac 50%,
+    #8f949b 100%);
+  color: white;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+  border-color: #7d8289;
+}
+
+.ios-key-shift:hover,
+.ios-key-delete:hover {
+  background: linear-gradient(to bottom,
+    #bbc0c7 0%,
+    #adb2b9 50%,
+    #9ca1a8 100%);
+}
+
+.ios-key-shift.active {
+  background: linear-gradient(to bottom,
+    #ffffff 0%,
+    #f5f5f5 50%,
+    #e8e8e8 100%);
+  color: #000;
+  text-shadow: none;
+  border-color: #a8adb5;
+}
+
+.ios-key-mode {
+  min-width: 42px;
+  font-size: 15px;
+  background: linear-gradient(to bottom,
+    #b0b5bc 0%,
+    #a0a5ac 50%,
+    #8f949b 100%);
+  color: white;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+  border-color: #7d8289;
+  font-weight: 500;
+}
+
+.ios-key-mode:hover {
+  background: linear-gradient(to bottom,
+    #bbc0c7 0%,
+    #adb2b9 50%,
+    #9ca1a8 100%);
+}
+
+.ios-key-space {
+  flex: 1;
+  min-width: 100px;
+  font-size: 15px;
+  color: #000;
+}
+
+.ios-key-dotcom {
+  min-width: 50px;
+  font-size: 15px;
+  background: linear-gradient(to bottom,
+    #b0b5bc 0%,
+    #a0a5ac 50%,
+    #8f949b 100%);
+  color: white;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+  border-color: #7d8289;
+}
+
+.ios-key-dotcom:hover {
+  background: linear-gradient(to bottom,
+    #bbc0c7 0%,
+    #adb2b9 50%,
+    #9ca1a8 100%);
+}
+
+.ios-key-go-bottom {
+  min-width: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(to bottom,
+    #5a9cff 0%,
+    #4a8def 50%,
+    #3a7ddf 100%);
+  color: white;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.2);
+  border-color: #2a6dcf;
+}
+
+.ios-key-go-bottom:hover {
+  background: linear-gradient(to bottom,
+    #6aaaff 0%,
+    #5a9dff 50%,
+    #4a8def 100%);
+}
+
+.ios-key-go-bottom:active {
+  background: linear-gradient(to bottom,
+    #3a7ddf 0%,
+    #4a8def 50%,
+    #5a9dff 100%);
+}
+

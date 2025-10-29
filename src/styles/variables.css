@@ -1,0 +1,16 @@
+:root {
+  /* iOS 6 Color Palette */
+  --ios-blue-start: #5E9ED6;
+  --ios-blue-end: #4178A8;
+  --ios-status-bar-text: #FFFFFF;
+  --ios-icon-size: 55px;
+  --ios-icon-border-radius: 12px;
+  --ios-dock-bg: rgba(0, 0, 0, 0.4);
+  --ios-dock-blur: blur(10px);
+  --ios-home-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --ios-text-color: #FFFFFF;
+  --ios-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --ios-font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ios-font-handwritten: 'Noteworthy', 'Marker Felt', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+

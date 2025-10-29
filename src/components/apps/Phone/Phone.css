@@ -1,0 +1,359 @@
+/* Phone Screen Shell */
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% -18%, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0) 60%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 5px),
+    linear-gradient(135deg, #2f3136 0%, #131316 100%);
+  overflow: hidden;
+}
+.phone-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.phone-app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(36, 37, 41, 0.96) 0%, rgba(11, 11, 14, 0.98) 100%);
+  overflow: hidden;
+  color: #f5f6f8;
+  backdrop-filter: blur(4px);
+}
+.phone-app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12) 0, rgba(255, 255, 255, 0) 55%);
+}
+
+/* Navigation Bar */
+.phone-nav-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 15px;
+  background: linear-gradient(180deg, #3e3f44 0%, #1d1e22 52%, #0b0c0f 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+.phone-nav-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.phone-nav-title {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fdfdfd;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.phone-nav-spacer {
+  width: 60px;
+  height: 26px;
+  display: inline-block;
+}
+
+.phone-nav-button {
+  min-width: 60px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.85);
+  background: linear-gradient(180deg, #f5f7fa 0%, #c9ced8 100%);
+  color: #16181c;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 0 rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+.phone-nav-button:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.phone-nav-button:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Content */
+.phone-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(26, 27, 31, 0.95) 0%, rgba(10, 11, 14, 0.98) 100%);
+}
+.phone-content::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Tab Bar */
+.phone-tab-bar {
+  position: relative;
+  padding: 8px 8px 12px;
+  background: linear-gradient(180deg, rgba(14, 15, 18, 0.98) 0%, rgba(8, 9, 12, 0.98) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.phone-tab {
+  flex: 1;
+  padding: 6px 4px;
+  border: none;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(180, 185, 195, 0.75);
+  background: transparent;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.phone-tab:hover {
+  color: rgba(200, 205, 215, 0.85);
+}
+
+.phone-tab.phone-tab-active {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Keypad */
+.keypad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px 4px;
+  gap: 6px;
+  justify-content: space-evenly;
+}
+
+.keypad-display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 32px;
+  background: linear-gradient(180deg, rgba(44, 46, 52, 0.92) 0%, rgba(20, 22, 28, 0.96) 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.keypad-number {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #fdfdfd;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.keypad-backspace {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.75);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.35) 100%);
+  color: rgba(230, 233, 241, 0.9);
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+.keypad-backspace:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.keypad-backspace:active {
+  transform: translateY(-50%) translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Keypad Buttons */
+.keypad-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 8px;
+  row-gap: 6px;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 260px;
+}
+
+.keypad-button {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 46px;
+  max-height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.75);
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35) 0%, rgba(200, 205, 215, 0.25) 45%, rgba(160, 165, 175, 0.65) 100%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.keypad-button:hover {
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.keypad-button:active {
+  transform: translateY(2px);
+  box-shadow: 
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.keypad-digit {
+  font-size: 20px;
+  font-weight: 300;
+  color: #0a0d12;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  line-height: 1;
+}
+
+.keypad-letters {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(20, 24, 32, 0.75);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  line-height: 1;
+  margin-top: 1px;
+}
+
+/* Call Button Section */
+.keypad-call-section {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 2px;
+}
+
+.keypad-call-button {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 80, 0, 0.8);
+  background: 
+    radial-gradient(circle at 35% 35%, rgba(150, 255, 150, 0.9) 0%, rgba(60, 200, 60, 0.95) 45%, rgba(20, 140, 20, 1) 100%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    0 4px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keypad-call-button:hover:not(:disabled) {
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.keypad-call-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 
+    inset 0 1px 3px rgba(0, 0, 0, 0.4),
+    0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.keypad-call-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: 
+    radial-gradient(circle at 35% 35%, rgba(120, 125, 130, 0.8) 0%, rgba(80, 85, 90, 0.9) 45%, rgba(50, 55, 60, 1) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+}
+
+.keypad-call-icon {
+  font-size: 24px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* Placeholder Screens */
+.phone-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.phone-placeholder-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phone-placeholder-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(215, 219, 227, 0.92);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.phone-placeholder-text {
+  font-size: 13px;
+  color: rgba(195, 201, 214, 0.75);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  margin: 0;
+  line-height: 1.5;
+}
+
