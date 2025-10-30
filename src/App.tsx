@@ -2,6 +2,7 @@ import { useState } from 'react';
 import StatusBar from './components/ios/StatusBar';
 import HomeScreen from './components/ios/HomeScreen';
 import Dock from './components/ios/Dock';
+import LockScreen from './components/ios/LockScreen';
 import ClockIcon from './components/apps/Clock/ClockIcon';
 import ClockApp from './components/apps/Clock/ClockApp';
 import CalendarIcon from './components/apps/Calendar/CalendarIcon';
@@ -23,6 +24,7 @@ import './styles/variables.css';
 import './styles/ios6.css';
 
 function App() {
+  const [isLocked, setIsLocked] = useState(true);
   const [openApp, setOpenApp] = useState<AppConfig | null>(null);
 
   const homeApps: AppConfig[] = [
@@ -47,6 +49,15 @@ function App() {
     setOpenApp(null);
   };
 
+  const handleUnlock = () => {
+    setIsLocked(false);
+  };
+
+  const handleLock = () => {
+    setIsLocked(true);
+    setOpenApp(null);
+  };
+
   const isHome = openApp === null;
 
   return (
@@ -59,53 +70,60 @@ function App() {
             <div className="ios-device-camera"></div>
           </div>
           <div className="ios-device-screen">
-            <div className="ios-status-bar-container">
-              <StatusBar />
-            </div>
-            <div className="ios-screen-body">
-              {isHome ? (
-                <>
-                  <HomeScreen apps={homeApps} onAppClick={handleAppClick} />
-                  <Dock apps={dockApps} onAppClick={handleAppClick} />
-                </>
-              ) : (
-                <>
-                  {openApp.id === 'calendar' ? (
-                    <Calendar onClose={closeModal} />
-                  ) : openApp.id === 'clock' ? (
-                    <ClockApp onClose={closeModal} />
-                  ) : openApp.id === 'notes' ? (
-                    <NotesApp onClose={closeModal} />
-                  ) : openApp.id === 'weather' ? (
-                    <WeatherApp onClose={closeModal} />
-                  ) : openApp.id === 'messages' ? (
-                    <MessagesApp onClose={closeModal} />
-                  ) : openApp.id === 'phone' ? (
-                    <PhoneApp onClose={closeModal} />
-                  ) : openApp.id === 'safari' ? (
-                    <SafariApp onClose={closeModal} />
-                  ) : openApp.id === 'music' ? (
-                    <MusicApp onClose={closeModal} />
+            {isLocked ? (
+              <LockScreen onUnlock={handleUnlock} />
+            ) : (
+              <>
+                <div className="ios-status-bar-container">
+                  <StatusBar />
+                </div>
+                <div className="ios-screen-body">
+                  {isHome ? (
+                    <>
+                      <HomeScreen apps={homeApps} onAppClick={handleAppClick} />
+                      <Dock apps={dockApps} onAppClick={handleAppClick} />
+                    </>
                   ) : (
-                    <div className="ios-fullscreen-placeholder">
-                      <div className="ios-fullscreen-placeholder-content">
-                        <h2>{openApp.name}</h2>
-                        <p>This app is coming soon!</p>
-                        <button className="ios-modal-button" onClick={closeModal}>
-                          Close
-                        </button>
-                      </div>
-                    </div>
+                    <>
+                      {openApp.id === 'calendar' ? (
+                        <Calendar onClose={closeModal} />
+                      ) : openApp.id === 'clock' ? (
+                        <ClockApp onClose={closeModal} />
+                      ) : openApp.id === 'notes' ? (
+                        <NotesApp onClose={closeModal} />
+                      ) : openApp.id === 'weather' ? (
+                        <WeatherApp onClose={closeModal} />
+                      ) : openApp.id === 'messages' ? (
+                        <MessagesApp onClose={closeModal} />
+                      ) : openApp.id === 'phone' ? (
+                        <PhoneApp onClose={closeModal} />
+                      ) : openApp.id === 'safari' ? (
+                        <SafariApp onClose={closeModal} />
+                      ) : openApp.id === 'music' ? (
+                        <MusicApp onClose={closeModal} />
+                      ) : (
+                        <div className="ios-fullscreen-placeholder">
+                          <div className="ios-fullscreen-placeholder-content">
+                            <h2>{openApp.name}</h2>
+                            <p>This app is coming soon!</p>
+                            <button className="ios-modal-button" onClick={closeModal}>
+                              Close
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </>
                   )}
-                </>
-              )}
-            </div>
+                </div>
+              </>
+            )}
           </div>
           <button 
             className="ios-home-button" 
-            onClick={closeModal}
-            disabled={isHome}
+            onClick={isHome ? handleLock : closeModal}
+            disabled={isLocked}
             aria-label="Home"
+            title={isHome ? "Press to lock" : "Press to go home"}
           >
             <div className="ios-home-button-indicator"></div>
           </button>

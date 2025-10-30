@@ -1,0 +1,273 @@
+/* Lock Screen Container */
+.lockscreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Luxury Background */
+.lockscreen-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/lockscreen-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Add a subtle dark overlay for better text readability */
+.lockscreen-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  z-index: 1;
+}
+
+/* Lock Screen Content */
+.lockscreen-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 40px 20px 30px;
+}
+
+/* Time Display */
+.lockscreen-time-container {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.lockscreen-time {
+  font-size: 72px;
+  font-weight: 200;
+  color: white;
+  line-height: 1;
+  text-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(0, 0, 0, 0.5);
+  letter-spacing: -2px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+.lockscreen-ampm {
+  font-size: 28px;
+  font-weight: 300;
+  margin-left: 4px;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.lockscreen-date {
+  font-size: 16px;
+  font-weight: 400;
+  color: white;
+  margin-top: 8px;
+  text-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.5px;
+}
+
+/* Slide to Unlock */
+.lockscreen-slider-container {
+  width: 100%;
+  max-width: 280px;
+  height: 52px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.lockscreen-slider-track {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    inset 0 1px 3px rgba(0, 0, 0, 0.3),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* iOS 6 glossy shine effect */
+.lockscreen-slider-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 26px 26px 0 0;
+  pointer-events: none;
+}
+
+.lockscreen-slider-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  text-align: center;
+  text-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.5px;
+  z-index: 1;
+  user-select: none;
+  position: relative;
+}
+
+/* Animated chevrons */
+.lockscreen-slider-chevrons {
+  position: absolute;
+  right: 70px;
+  display: flex;
+  gap: -8px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 32px;
+  font-weight: 300;
+  animation: chevronPulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+.lockscreen-slider-chevrons span {
+  display: inline-block;
+  animation: chevronSlide 2s ease-in-out infinite;
+}
+
+.lockscreen-slider-chevrons span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.lockscreen-slider-chevrons span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chevronSlide {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chevronPulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Slider Button */
+.lockscreen-slider-button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(240, 240, 240, 0.9) 50%,
+    rgba(220, 220, 220, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 10;
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease;
+  user-select: none;
+  color: #666;
+}
+
+.lockscreen-slider-button.dragging {
+  cursor: grabbing;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+/* iOS 6 glossy effect on button */
+.lockscreen-slider-button::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 50% 50% 40% 40%;
+  pointer-events: none;
+}
+
+.lockscreen-slider-button svg {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.5));
+}
+
+/* Prevent text selection during drag */
+.lockscreen-slider-button.dragging,
+.lockscreen-slider-track {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
