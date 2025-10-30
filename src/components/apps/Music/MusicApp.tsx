@@ -1,34 +1,115 @@
-import React, { useState } from 'react';
-import { getMockSong } from './mockMusicData';
+import React, { useState, useRef, useEffect } from 'react';
+import { getMockSong, getNextSong, getPreviousSong, type Song } from './mockMusicData';
 import './MusicApp.css';
 
 interface MusicAppProps {
   onClose: () => void;
 }
 
-const MusicApp: React.FC<MusicAppProps> = ({ onClose }) => {
-  const song = getMockSong();
-  const [isPlaying, setIsPlaying] = useState(true);
+const MusicApp: React.FC<MusicAppProps> = ({ onClose: _onClose }) => {
+  const [currentSong, setCurrentSong] = useState<Song>(getMockSong());
+  const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(75);
   const [isShuffle, setIsShuffle] = useState(false);
   const [repeatMode, setRepeatMode] = useState<'off' | 'all' | 'one'>('off');
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
-  const progressPercentage = (song.currentSeconds / song.durationSeconds) * 100;
+  // Initialize audio element
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume / 100;
+    }
+  }, []);
+
+  // Update audio source when song changes
+  useEffect(() => {
+    if (audioRef.current && currentSong.audioUrl) {
+      audioRef.current.src = currentSong.audioUrl;
+      audioRef.current.load();
+      if (isPlaying) {
+        audioRef.current.play().catch(err => console.error('Playback error:', err));
+      }
+    }
+  }, [currentSong]);
+
+  // Handle time updates
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const updateTime = () => setCurrentTime(audio.currentTime);
+    const updateDuration = () => setDuration(audio.duration);
+    const handleEnded = () => {
+      if (repeatMode === 'one') {
+        audio.currentTime = 0;
+        audio.play();
+      } else if (repeatMode === 'all') {
+        handleNext();
+      } else {
+        setIsPlaying(false);
+      }
+    };
+
+    audio.addEventListener('timeupdate', updateTime);
+    audio.addEventListener('loadedmetadata', updateDuration);
+    audio.addEventListener('ended', handleEnded);
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime);
+      audio.removeEventListener('loadedmetadata', updateDuration);
+      audio.removeEventListener('ended', handleEnded);
+    };
+  }, [repeatMode]);
+
+  const progressPercentage = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+  const formatTime = (seconds: number): string => {
+    if (isNaN(seconds)) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
 
   const handlePlayPause = () => {
-    setIsPlaying(!isPlaying);
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play().catch(err => console.error('Playback error:', err));
+      }
+      setIsPlaying(!isPlaying);
+    }
   };
 
   const handlePrevious = () => {
-    console.log('Previous track');
+    const prevSong = getPreviousSong();
+    setCurrentSong(prevSong);
+    setIsPlaying(true);
   };
 
   const handleNext = () => {
-    console.log('Next track');
+    const nextSong = getNextSong();
+    setCurrentSong(nextSong);
+    setIsPlaying(true);
   };
 
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setVolume(Number(e.target.value));
+    const newVolume = Number(e.target.value);
+    setVolume(newVolume);
+    if (audioRef.current) {
+      audioRef.current.volume = newVolume / 100;
+    }
+  };
+
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (audioRef.current && duration > 0) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const percentage = clickX / rect.width;
+      audioRef.current.currentTime = percentage * duration;
+    }
   };
 
   const handleShuffle = () => {
@@ -44,6 +125,9 @@ const MusicApp: React.FC<MusicAppProps> = ({ onClose }) => {
 
   return (
     <div className="music-screen">
+      {/* Hidden audio element for playback */}
+      <audio ref={audioRef} preload="metadata" />
+
       <div className="music-app">
         <div className="music-nav-bar">
           <h1 className="music-nav-title">Now Playing</h1>
@@ -52,39 +136,43 @@ const MusicApp: React.FC<MusicAppProps> = ({ onClose }) => {
         <div className="music-content">
           {/* Album Artwork */}
           <div className="music-album-container">
-            <div 
+            <div
               className="music-album-art"
-              style={{ background: song.albumArt }}
+              style={{ background: currentSong.albumArt }}
             >
               <div className="music-album-gloss"></div>
             </div>
             <div className="music-album-reflection"
-              style={{ background: song.albumArt }}
+              style={{ background: currentSong.albumArt }}
             ></div>
           </div>
 
           {/* Song Info */}
           <div className="music-info">
-            <div className="music-title">{song.title}</div>
-            <div className="music-artist">{song.artist}</div>
-            <div className="music-album">{song.album}</div>
+            <div className="music-title">{currentSong.title}</div>
+            <div className="music-artist">{currentSong.artist}</div>
+            <div className="music-album">{currentSong.album}</div>
           </div>
 
           {/* Progress Bar */}
           <div className="music-progress-container">
-            <div className="music-progress-bar">
-              <div 
+            <div
+              className="music-progress-bar"
+              onClick={handleProgressClick}
+              style={{ cursor: 'pointer' }}
+            >
+              <div
                 className="music-progress-fill"
                 style={{ width: `${progressPercentage}%` }}
               ></div>
-              <div 
+              <div
                 className="music-progress-thumb"
                 style={{ left: `${progressPercentage}%` }}
               ></div>
             </div>
             <div className="music-time">
-              <span>{song.currentTime}</span>
-              <span>{song.duration}</span>
+              <span>{formatTime(currentTime)}</span>
+              <span>{formatTime(duration)}</span>
             </div>
           </div>
 
